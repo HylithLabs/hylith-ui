@@ -1,0 +1,73 @@
+---
+title: Alert
+description: A message inside the page that reports a status and offers a next step.
+---
+
+A message inside the page that reports a status and offers a next step. For a
+short message that goes away on its own, use a toast instead.
+
+<AlertPlayground />
+
+## Examples
+
+### Confirmations
+
+Plain messages with only a × button. `dismissible` shows the button, and the
+parent removes the alert on `onDismiss`.
+
+<AlertDismissibleRows />
+
+### Status with an action
+
+One-line status messages with one `primaryAction` each. `theme` colors the icon
+and the action label.
+
+<AlertThemedRows />
+
+### Warnings that need a decision
+
+A `description` or a `secondaryAction` switches the alert to the banner layout.
+The "Dismiss" action calls `dismiss()` from its `onClick` context.
+
+<AlertBanners />
+
+### Import in progress
+
+`prefix` replaces the status icon with a spinner, and `descriptionContent` holds
+formatted text.
+
+<AlertImportProgress />
+
+## Behavior
+
+### Layout
+
+The alert has no layout prop. With only a title, it is a single row. A
+`description`, `descriptionContent` or a `secondaryAction` switches it to the
+banner layout. The container looks the same for every `theme`; only the icon and
+the row action label take the theme's color.
+
+### Icon
+
+`icon` has three states. Unset or `true` shows the theme's status icon. `false`
+hides it. A React node shows that icon instead, in the theme's color.
+
+### Actions
+
+`primaryAction` and `secondaryAction` take `Button` props plus an `onClick` that
+receives `{ dismiss }`. While an `onClick` that returns a promise is running, its
+button shows a spinner and ignores more clicks.
+
+### Dismissing
+
+The alert never hides itself. The × button and `dismiss()` only call `onDismiss`.
+The parent hides the alert, usually with a conditional render.
+
+## Accessibility
+
+A `red` or `amber` alert has the `alert` role, read out at once. Other themes have
+the `status` role. The × button is labelled "Dismiss".
+
+## API Reference
+
+<AlertApiReference />

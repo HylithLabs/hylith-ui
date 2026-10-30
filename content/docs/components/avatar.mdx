@@ -1,0 +1,52 @@
+---
+title: Avatar
+description: A small image, initial or icon that represents a person or a place.
+---
+
+A small image, initial or icon that represents a person or a place.
+
+<AvatarPlayground />
+
+## Examples
+
+### Comment thread
+
+Round avatars for people. When the image is missing, a theme-colored initial
+takes its place.
+
+<AvatarCommentThread />
+
+### Presence
+
+The `indicator` slot shows a small status dot at the bottom-right.
+
+<AvatarPresence />
+
+### Workspaces
+
+Square avatars stand for places. Children replace the initial — here with an
+icon on the "New workspace" row.
+
+<AvatarWorkspaces />
+
+## Behavior
+
+### Image and fallback
+
+When `image` loads, it fills the avatar. When it is missing or fails, the
+fallback shows: children if given, otherwise the first letter of `label`,
+tinted by `theme`.
+
+### Size and shape
+
+`size` runs from `xs` to `3xl`. A sizing class (e.g. `className="size-16"`)
+overrides the enum for sizes beyond the scale. `shape` is `circle` or `square`.
+
+## Accessibility
+
+The image uses `label` as its `alt` text. Give a meaningful `label` so screen
+readers announce who or what the avatar represents.
+
+## API Reference
+
+<AvatarApiReference />

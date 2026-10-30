@@ -1,0 +1,55 @@
+---
+title: Popover
+description: A floating panel anchored to a trigger, for filters, pickers and help.
+---
+
+A floating panel anchored to a trigger, for filters, pickers, help text and
+small forms.
+
+## Examples
+
+### Field help
+
+`side` and `arrow` point the panel at the trigger.
+
+<PopoverFieldHelp />
+
+### Filter panel
+
+A `Button` trigger opens a panel of checkboxes. Bind `open` to run setup on open
+and to close on Apply.
+
+<PopoverFilterPanel />
+
+### Color picker
+
+`bare` drops the panel shell so the content brings its own surface.
+
+<PopoverColorPicker />
+
+## Behavior
+
+### Trigger and content
+
+`trigger` is any element (rendered as-child). The content is the children,
+wrapped in the elevated panel shell unless `bare`.
+
+### Placement
+
+`side` and `align` place the panel; `offset` sets the gap and `collisionPadding`
+keeps it off the viewport edge. `matchTriggerWidth` makes the panel at least as
+wide as the trigger.
+
+### Open state
+
+Leave it uncontrolled, or bind `open` + `onOpenChange` to drive it yourself.
+`dismissible={false}` keeps it open on outside click and Escape.
+
+## Accessibility
+
+Built on Radix Popover: focus moves into the panel on open and returns to the
+trigger on close, and Escape closes it.
+
+## API Reference
+
+<PopoverApiReference />

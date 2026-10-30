@@ -1,0 +1,46 @@
+---
+title: Dropdown
+description: A menu of actions opened from a button.
+---
+
+A menu of actions opened from a button.
+
+<DropdownPlayground />
+
+## Examples
+
+### Simple menu
+
+Flat `options` with an icon, a label and an `onClick`. `theme="red"` marks the
+destructive action.
+
+<DropdownSimple />
+
+### Row actions
+
+A `trigger` slot swaps the default button for a ghost kebab button. Grouped
+options render as labelled sections split by a divider.
+
+<DropdownKebabMenu />
+
+## Behavior
+
+### Options
+
+Each option is `{ label, icon?, onClick?, theme?, disabled?, condition? }`. Wrap
+options in `{ group, options }` for a labelled section; contiguous flat options
+form an implicit section. `condition` hides an option when it returns false.
+
+### Trigger
+
+Pass `button` for the default `Button` trigger, or `trigger` for any element.
+The trigger holds its pressed look while the menu is open (via `data-state`).
+
+## Accessibility
+
+Built on Radix Dropdown Menu: full keyboard navigation (arrows, Home/End, type
+to focus), and the menu opens on pointer-down.
+
+## API Reference
+
+<DropdownApiReference />

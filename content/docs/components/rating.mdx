@@ -1,0 +1,69 @@
+---
+title: Rating
+description: A row of stars for picking a score, such as 4 out of 5.
+---
+
+A row of stars for picking a score, such as 4 out of 5.
+
+<RatingPlayground />
+
+## Examples
+
+### Product review
+
+A required rating with a `description` and an `error`. Submit the form without a
+rating to see the error.
+
+<RatingReviewForm />
+
+### Score with half stars
+
+`step={0.5}` lets people pick half a star. Click the left half of a star for the
+half value.
+
+<RatingHalfStep />
+
+### Spice level
+
+`icon` replaces the star with any node, here a flame. `max` sets the number of
+icons.
+
+<RatingCustomIcon />
+
+### Mood check-in
+
+`renderIcon` draws a different emoji at each position. Its `index`, `value` and
+`previewValue` pick which one stands out.
+
+<RatingCustomSlot />
+
+## Behavior
+
+### Value
+
+The value is a number from `0` to `max`, where `0` means no rating. `max`
+defaults to `5`.
+
+### Clearing
+
+Clicking the selected star, or pressing `0`, sets the rating to `0`.
+
+### Hover preview
+
+While the pointer is over the stars, they show the value a click would pick.
+Stars a click would add or remove are drawn in lighter shades.
+
+### Label, description and error
+
+`label` renders above the stars and `description` below them. `error` renders
+below and hides `description`. `required` adds a red asterisk to the label.
+
+## Accessibility
+
+With whole stars, the row is a `radiogroup` and each star a `radio`. With
+`step={0.5}`, the whole row is one `slider`. Arrow keys, `Home`/`End`, digits and
+`Space`/`Enter` all drive the value.
+
+## API Reference
+
+<RatingApiReference />

@@ -1,0 +1,47 @@
+---
+title: Installation
+description: Set up the Hylith UI design tokens and Tailwind in a React app.
+---
+
+Hylith UI is built on **React 19**, **TypeScript**, and **Tailwind CSS v4**. It
+needs no server: the tokens and components are UI only.
+
+## Tokens
+
+The design system is a single generated stylesheet, `src/app/tokens.css`. It
+holds every token as a CSS variable and maps them onto Tailwind so the
+utilities — `bg-surface-*`, `text-ink-*`, `border-outline-*`, `rounded-N`,
+`shadow-*`, and the `text-<size>-<weight>` styles — are available across the app.
+
+Import it once, after Tailwind:
+
+```css title="global.css"
+@import 'tailwindcss';
+@import './tokens.css';
+```
+
+Unlike a Tailwind v3 preset, `tokens.css` is **additive**: it adds the Hylith
+utilities on top of Tailwind's own, so stock classes keep working.
+
+### Regenerating tokens
+
+The tokens are generated from the source data in `src/tokens/` (cloned from
+frappe-ui). To rebuild the stylesheet after editing a token:
+
+```bash
+node src/tokens/emit-css.mjs
+```
+
+## Dark mode
+
+Tokens flip when the page carries `data-theme="dark"` (or a `.dark` class, for
+compatibility with theme switchers like `next-themes`). No `dark:` variant is
+needed on individual classes — one class works in both themes.
+
+```html
+<html data-theme="dark">
+  ...
+</html>
+```
+
+See [Colors](/docs/foundations/colors) for the full token vocabulary.

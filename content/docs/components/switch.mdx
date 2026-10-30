@@ -1,0 +1,52 @@
+---
+title: Switch
+description: A toggle that turns a setting on or off.
+---
+
+A toggle that turns a setting on or off.
+
+<SwitchPlayground />
+
+## Examples
+
+### Notification settings
+
+`icon` shows an icon before the label.
+
+<SwitchIcons />
+
+### Toolbar toggle
+
+A switch beside the toolbar buttons.
+
+<SwitchToolbar />
+
+## Behavior
+
+### Icon
+
+`icon` takes any React node, such as a lucide-react icon. An icon given this way
+is hidden from screen readers.
+
+### Control position
+
+`controlPosition` is `end` by default, so the switch sits after the label and
+the row fills the available width. `start` puts the switch before the label, and
+the row fits its content. Both follow the text direction.
+
+### Label, description and error
+
+`label` renders beside the switch and `description` below it. `error` renders
+below the row and hides `description`. It takes a string, an array of strings
+(one line each), or an `Error`. An empty string or an empty array means no
+error. `required` adds a red asterisk to the label.
+
+## Accessibility
+
+`Switch` renders a button with `role="switch"`, and `Space` or `Enter` toggles
+it. `required` sets `aria-required`. While `error` is set, the switch gets
+`aria-invalid` and an `aria-errormessage` that points to the error text.
+
+## API Reference
+
+<SwitchApiReference />

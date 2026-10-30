@@ -1,0 +1,71 @@
+---
+title: Checkbox
+description: A box that turns one option on or off.
+---
+
+A box that turns one option on or off.
+
+<CheckboxPlayground />
+
+## Examples
+
+### Select all
+
+A parent checkbox with `indeterminate` shows that only some of its children are
+checked. Clicking it checks all of them, and clicking again clears them.
+`padded` gives each row a clickable surface.
+
+<CheckboxIndeterminate />
+
+### Notification settings
+
+A `description` shows below the label, lined up with the label text.
+
+<CheckboxSettingsList />
+
+### Print settings
+
+Checkboxes in a row that wraps, under a section title.
+
+<CheckboxHorizontalGroup />
+
+### Setting with several values
+
+A column of checkboxes as the value side of a label and value row. One option is
+`disabled`, so it always stays checked.
+
+<CheckboxSettingRow />
+
+## Behavior
+
+### Value
+
+The value is a `boolean`.
+
+### Indeterminate
+
+`indeterminate` draws the mixed state. It only changes how the box looks; set it
+with the prop.
+
+### Padded
+
+`padded` wraps the box and the label in a clickable surface with hover, active
+and focus states, for selection lists and menu items. The box stays on the
+leading side.
+
+### Label, description and error
+
+`label` renders beside the box and `description` below it, lined up with the
+label text. `error` renders below the label and hides `description`. It takes a
+string, an array of strings (one line each), or an `Error`. `required` adds a
+red asterisk to the label.
+
+## Accessibility
+
+`Checkbox` renders a control with `role="checkbox"`, so `Space` toggles it.
+`required` sets `aria-required`. While `error` is set, it gets `aria-invalid`
+and an `aria-errormessage` that points to the error text.
+
+## API Reference
+
+<CheckboxApiReference />

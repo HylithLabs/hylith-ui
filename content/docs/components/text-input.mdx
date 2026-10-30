@@ -1,0 +1,72 @@
+---
+title: TextInput
+description: A single-line field for text, numbers, email addresses and other short values.
+---
+
+A single-line field for text, numbers, email addresses and other short values.
+For several lines of text, use Textarea, and for a password, use Password.
+
+<TextInputPlayground />
+
+## Examples
+
+### Search box
+
+The `prefix` prop puts an icon inside the field, before the text.
+
+<TextInputSearch />
+
+### Price field
+
+`type="number"` with the `suffix` prop showing the currency after the value.
+
+<TextInputPrice />
+
+### Sign-up email
+
+`label`, `description`, `required` and `error` on one field. The error is set
+from an `onBlur` handler on the `<input>`.
+
+<TextInputEmailField />
+
+### Input types
+
+The native `type` drives the field's keyboard and picker.
+
+<TextInputTypes />
+
+## Behavior
+
+### Label, description and error
+
+`label` renders above the field and `description` below it. `error` renders
+below the field and hides `description`. It takes a string, an array of strings
+(one line each), or an `Error`. An empty string or an empty array means no
+error. `required` adds a red asterisk to the label and sets `required` on the
+`<input>`.
+
+### Attributes
+
+`className` goes on the outer element: the wrapper when a label, description or
+error shows, and the field box otherwise. Every other attribute goes on the
+`<input>`, including `name`, `autocomplete`, `aria-*` and `onBlur`. The
+`<input>` has `autocomplete="off"` unless you pass your own.
+
+### Value
+
+`value` accepts `string | number`, and `onValueChange` always gives back a
+`string` — that is what the browser reports whatever the `type` is. Parse it
+yourself when you need a number.
+
+## Accessibility
+
+- The `<label>` is linked to the `<input>`. Pass `aria-label` when there is no
+  visible label, as in the search box above.
+- The description and the error are linked with `aria-describedby`.
+- With `error`, the `<input>` gets `aria-invalid="true"` and `aria-errormessage`.
+- With `required`, the `<input>` gets `aria-required="true"`, and the label
+  includes hidden "(required)" text.
+
+## API Reference
+
+<TextInputApiReference />

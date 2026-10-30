@@ -1,0 +1,51 @@
+---
+title: Divider
+description: A horizontal or vertical line that separates content, optionally with a button on the line.
+---
+
+A horizontal or vertical line that separates content. It can also hold a small
+button on the line.
+
+<DividerPlayground />
+
+## Examples
+
+### Toolbar groups
+
+Vertical dividers between groups of toolbar buttons. `flexItem` makes each
+divider as tall as its flex row.
+
+<DividerToolbar />
+
+### Older comments
+
+A divider with an `action` above a comment thread. The button shows the older
+comments.
+
+<DividerOlderComments />
+
+## Behavior
+
+### Action
+
+`action` puts a button on the line. It takes the same fields as `Button`, plus
+`onClick`. The button defaults to `variant="outline"` and `size="sm"`. The line
+runs the full length of the divider, behind the button.
+
+`align` places the button at the `start`, `center` or `end` of the line. The
+default is `center`. Without an `action`, `align` does nothing.
+
+### Vertical dividers
+
+With `orientation="vertical"`, the divider takes the full height of its own box.
+Inside a flex row whose items have different heights, add `flexItem` so it
+stretches to the height of the row.
+
+## Accessibility
+
+A plain divider renders an `<hr>`, announced as a separator. A divider with an
+`action` renders the line with `role="separator"` and `aria-orientation`.
+
+## API Reference
+
+<DividerApiReference />

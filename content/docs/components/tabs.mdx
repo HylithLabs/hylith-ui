@@ -1,0 +1,53 @@
+---
+title: Tabs
+description: Switch between panels of content. To pick a value, use TabButtons instead.
+---
+
+Switch between panels of content. To pick a value without switching panels, use
+TabButtons instead.
+
+<TabsPlayground />
+
+## Examples
+
+### Underline
+
+The composed API: `TabList` with `TabTrigger`s, then a `TabPanel` per value.
+`iconLeft` puts an icon beside the label.
+
+<TabsUnderline />
+
+### Vertical icon rail
+
+`vertical` stacks the list beside the panels. Icon-only triggers use `icon`; the
+`label` becomes the accessible name.
+
+<TabsIconRail />
+
+### Shorthand
+
+Pass `tabs` and `renderPanel` to generate the whole thing without composing the
+parts by hand.
+
+<TabsShorthand />
+
+## Behavior
+
+### Two APIs
+
+Compose `TabList` / `TabTrigger` / `TabPanel` for full control, or pass `tabs` +
+`renderPanel` for the common case.
+
+### Variants
+
+`variant` is `underline`, `subtle`, `ghost` or `browser-tab`, shared with
+TabButtons. A sliding indicator carries the active surface between selections.
+
+## Accessibility
+
+Built on Radix Tabs: the list is a `tablist`, triggers are `tab`s, panels are
+`tabpanel`s, and arrow keys move between tabs.
+
+## API Reference
+
+<TabsApiReference />

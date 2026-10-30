@@ -1,0 +1,45 @@
+---
+title: Radio
+description: A set of options where only one can be selected.
+---
+
+A set of options where only one can be selected. Compose `Radio` options inside
+a `RadioGroup`.
+
+<RadioPlayground />
+
+## Examples
+
+### Required group
+
+The asterisk and error live on the `RadioGroup`, not on each option.
+
+<RadioRequired />
+
+### Settings list
+
+`padded` gives each option a clickable surface with hover and active states. An
+option can carry a `description`, and disable itself.
+
+<RadioSettingsList />
+
+## Behavior
+
+### Value
+
+The selected value is a `string`, `number` or `boolean`. `size`, `padded` and
+`disabled` are set on the group and inherited by every option.
+
+### Layout
+
+`orientation` lays the options out vertically (default) or horizontally, and
+decides which arrow keys move the selection.
+
+## Accessibility
+
+`RadioGroup` renders a `radiogroup`; each `Radio` is a `radio`. Arrow keys move
+selection and focus together; the group is a single tab stop.
+
+## API Reference
+
+<RadioApiReference />

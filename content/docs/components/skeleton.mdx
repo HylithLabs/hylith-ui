@@ -1,0 +1,39 @@
+---
+title: Skeleton
+description: A gray placeholder block that pulses while content loads.
+---
+
+A gray placeholder block that pulses while content loads. Put it where the
+content will appear, then replace it with the real element when the data
+arrives.
+
+<SkeletonList />
+
+## Examples
+
+### Article card
+
+Blocks for a cover image, a title and two lines of text, sized like the card
+they stand in for.
+
+<SkeletonCard />
+
+### Paragraph
+
+Lines of different widths read as text.
+
+<SkeletonText />
+
+## Behavior
+
+### Size and shape
+
+`Skeleton` takes no props. Set its size and shape with classes, such as
+`className="h-5 w-48"` for a line of text or `className="size-10 rounded-full"`
+for an avatar.
+
+## Accessibility
+
+Each block has `aria-hidden="true"`, so screen readers skip it. To announce the
+loading state, mark the region with `aria-busy="true"` or add a visually hidden
+status message.

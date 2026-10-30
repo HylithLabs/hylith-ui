@@ -1,0 +1,4 @@
+{
+  "title": "Components",
+  "pages": ["alert", "avatar", "badge", "button", "checkbox", "combobox", "context-menu", "dialog", "divider", "dropdown", "duration", "error-message", "form-control", "form-label", "hover-card", "icon", "keyboard-shortcut", "loading-text", "password", "popover", "progress", "radio", "rating", "scroll-area", "select", "skeleton", "slider", "switch", "tab-buttons", "tabs", "text-input", "textarea", "tooltip"]
+}
