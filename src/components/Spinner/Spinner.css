@@ -1,0 +1,108 @@
+/* Registered so the angle interpolates in animation. The animation spins
+   the GRADIENT angle, not the element: rotating the element rasterizes
+   the circle once and any sub-device-pixel offset in that raster orbits
+   visibly (wobble at 16px/18px on 2x displays). With a static element the
+   circle is re-painted antialiased around a fixed center every frame —
+   wobble is geometrically impossible. Baseline: Chrome 111+, Safari
+   16.4+, Firefox 128+ (same as Tailwind v4). */
+@property --hui-spinner-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* The root is an empty <svg> used purely as a paint surface: its
+   width/height attributes provide the 16px default size at the lowest
+   possible CSS priority (any class or inline style overrides them).
+
+   Everything is drawn into a centered square (`--hui-spinner-paint-size`)
+   slightly smaller than the box — per Figma the ring is inset from the
+   edge (1.2px at 16px). */
+.hui-spinner {
+  /* Two rulers, one thickness: a percentage resolves against the paint
+     radius in the mask gradient but against the paint box in the cap
+     gradient, so the mask value is 2× the cap value. Anchored to the md
+     spec: 16px box − 2×1.2px inset = 13.6px paint box; 2px ring =
+     14.7% of 13.6px = 29.4% of the 6.8px radius. A valid `size` prop
+     overrides all three with px values. */
+  --hui-spinner-thickness: 14.7%;
+  --hui-spinner-mask-thickness: 29.4%;
+  --hui-spinner-inset: 7.5%;
+  --hui-spinner-paint-size: calc(100% - 2 * var(--hui-spinner-inset));
+  --hui-spinner-track-color: transparent;
+  /* the spinning comet arc over an optional faint track —
+     layer 1: a round dot capping the solid head (rounded end); it orbits
+              the arc centerline radius (50% − t/2) at the animated angle
+     layer 2: a conic gradient fading from transparent (gap + tail) to
+              solid, rotated by the same animated angle
+     layer 3: a full circle, transparent unless `track` is set */
+  background-image:
+    radial-gradient(
+      calc(var(--hui-spinner-thickness) / 2)
+        calc(var(--hui-spinner-thickness) / 2) at
+        calc(
+          50% + (50% - var(--hui-spinner-thickness) / 2) *
+            sin(var(--hui-spinner-angle))
+        )
+        calc(
+          50% - (50% - var(--hui-spinner-thickness) / 2) *
+            cos(var(--hui-spinner-angle))
+        ),
+      currentColor 92%,
+      transparent
+    ),
+    conic-gradient(
+      from var(--hui-spinner-angle),
+      transparent 32%,
+      currentColor 92%,
+      currentColor 100%
+    ),
+    linear-gradient(
+      var(--hui-spinner-track-color),
+      var(--hui-spinner-track-color)
+    );
+  background-size: var(--hui-spinner-paint-size) var(--hui-spinner-paint-size);
+  background-position: center;
+  background-repeat: no-repeat;
+  /* clip everything painted above into a ring of the configured thickness.
+     The outer transparent stop bounds the ring circle (the corners of the
+     square mask image sit beyond `farthest-side` and would show otherwise);
+     the half-pixel fade is for antialiasing. */
+  -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--hui-spinner-mask-thickness)),
+      #000 calc(100% - var(--hui-spinner-mask-thickness)),
+      #000 calc(100% - 0.5px),
+      transparent 100%
+    )
+    center / var(--hui-spinner-paint-size) var(--hui-spinner-paint-size)
+    no-repeat;
+  mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--hui-spinner-mask-thickness)),
+      #000 calc(100% - var(--hui-spinner-mask-thickness)),
+      #000 calc(100% - 0.5px),
+      transparent 100%
+    )
+    center / var(--hui-spinner-paint-size) var(--hui-spinner-paint-size)
+    no-repeat;
+  /* spins the gradient angle — the element itself never moves */
+  animation: hui-spinner-rotate 0.7s linear infinite;
+}
+
+/* faint full-circle track behind the arc */
+.hui-spinner--track {
+  --hui-spinner-track-color: color-mix(in srgb, currentColor 15%, transparent);
+}
+
+@keyframes hui-spinner-rotate {
+  to {
+    --hui-spinner-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hui-spinner {
+    animation-duration: 1.6s;
+  }
+}
